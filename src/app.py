@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
+from threading import Lock
 from pathlib import Path
 from typing import Any
 
@@ -12,8 +12,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from src.config import MAX_RESULTS, ROOT_DIR
-from src.generator import recommend
-from src.retriever import get_retriever
+from src.catalog import load_catalog
 
 UI_HTML_PATH = ROOT_DIR / "docs" / "UI" / "index.html"
 
@@ -24,17 +23,20 @@ class RecommendRequest(BaseModel):
     query: str = Field(default="", max_length=1000)
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
-    """Pre-warm FastEmbed, ChromaDB, and catalog.json once at startup."""
-    get_retriever()
-    yield
+# Serialize recommendation work, including the first model initialization.
+_recommend_lock = Lock()
+
+
+def _recommend(query: str):
+    with _recommend_lock:
+        from src.generator import recommend
+
+        return recommend(query, None, MAX_RESULTS)
 
 
 app = FastAPI(
     title="Movie Buddy",
     description="Vibe-based movie and series finder for India",
-    lifespan=lifespan,
 )
 
 
@@ -45,16 +47,15 @@ async def serve_ui() -> FileResponse:
 
 
 @app.get("/health")
-async def health() -> dict[str, Any]:
+def health() -> dict[str, Any]:
     """Health check endpoint for Render."""
-    retriever = get_retriever()
     return {
         "status": "ok",
-        "titles": len(retriever.catalog),
+        "titles": len(load_catalog()),
     }
 
 
 @app.post("/api/recommend")
 async def api_recommend(payload: RecommendRequest) -> dict[str, Any]:
     """Run guarded Phase 4-6 recommendation pipeline in worker threadpool."""
-    return await run_in_threadpool(recommend, payload.query, None, MAX_RESULTS)
+    return await run_in_threadpool(_recommend, payload.query)

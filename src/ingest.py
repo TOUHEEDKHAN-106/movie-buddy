@@ -23,7 +23,14 @@ def get_embedding_model(
 ) -> TextEmbedding:
     """Initialize local CPU ONNX FastEmbed model (zero PyTorch, zero API key)."""
     cache_dir.mkdir(parents=True, exist_ok=True)
-    return TextEmbedding(model_name=model_name, cache_dir=str(cache_dir))
+    return TextEmbedding(model_name=model_name, cache_dir=str(cache_dir), threads=1)
+
+
+def open_chroma_collection(chroma_dir: Path, collection_name: str) -> chromadb.Collection:
+    """Serve the existing index. Only the ingestion command may create a collection."""
+    if not (chroma_dir / "chroma.sqlite3").is_file():
+        raise RuntimeError("The bundled movie index is missing.")
+    return chromadb.PersistentClient(path=str(chroma_dir)).get_collection(name=collection_name)
 
 
 def get_chroma_collection(

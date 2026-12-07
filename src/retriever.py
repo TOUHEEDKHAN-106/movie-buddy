@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-import os
 import re
 import threading
 from dataclasses import asdict, dataclass
@@ -11,16 +9,17 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from src.catalog import load_catalog
+from src.config import CATALOG_PATH
 from src.ingest import (
     COLLECTION_NAME,
     DEFAULT_CHROMA_DIR,
-    DEFAULT_FASTEMBED_CACHE,
-    get_chroma_collection,
+    open_chroma_collection,
     get_embedding_model,
 )
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_CATALOG_PATH = ROOT_DIR / "data" / "processed" / "catalog.json"
+DEFAULT_CATALOG_PATH = CATALOG_PATH
 
 
 @dataclass
@@ -194,12 +193,8 @@ class MovieBuddyRetriever:
         chroma_dir: Path = DEFAULT_CHROMA_DIR,
         collection_name: str = COLLECTION_NAME,
     ) -> None:
-        if DEFAULT_FASTEMBED_CACHE.exists():
-            os.environ.setdefault("HF_HUB_OFFLINE", "1")
-        self.catalog: dict[str, dict[str, Any]] = json.loads(
-            catalog_path.read_text(encoding="utf-8")
-        )
-        self.collection = get_chroma_collection(
+        self.catalog = load_catalog() if catalog_path == CATALOG_PATH else load_catalog(catalog_path)
+        self.collection = open_chroma_collection(
             chroma_dir=chroma_dir,
             collection_name=collection_name,
         )

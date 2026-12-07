@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: movie-buddy
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5', cache_dir='.fastembed_cache', lazy_load=True, threads=1)"
+    startCommand: uvicorn src.app:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: RAYON_NUM_THREADS
+        value: "1"
+      - key: ANONYMIZED_TELEMETRY
+        value: "False"
