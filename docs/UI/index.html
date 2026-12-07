@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Buddy — Vibe-Based Movie &amp; Series Finder (India)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <style data-stitch-css-vh="fdadb2244bef4a6b===
+    :root {
+      --bg-canvas: #0b0e14;
+      --bg-card: #141923;
+      --bg-card-elevated: #19202d;
+      --bg-input: #0f141d;
+      --bg-pill-neutral: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-card: rgba(255, 255, 255, 0.1);
+      --border-focus: rgba(245, 158, 11, 0.65);
+
+      --text-primary: #f3f4f6;
+      --text-secondary: #b4bccb;
+      --text-muted: #7f8899;
+
+      --accent-gold: #f59e0b;
+      --accent-gold-hover: #fbbf24;
+      --accent-gold-ink: #0b0e14;
+      --accent-gold-soft: rgba(245, 158, 11, 0.13);
+      --accent-gold-border: rgba(245, 158, 11, 0.32);
+
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.34);
+
+      --indigo: #a5b4fc;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --indigo-border: rgba(129, 140, 248, 0.3);
+
+      --amber-rent: #fbbf24;
+      --amber-rent-soft: rgba(245, 158, 11, 0.13);
+      --amber-rent-border: rgba(245, 158, 11, 0.3);
+
+      --notice-bg: rgba(148, 163, 184, 0.08);
+      --notice-border: rgba(148, 163, 184, 0.22);
+
+      --font-sans: &#34;Plus Jakarta Sans&#34;, -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif;
+      --font-serif: &#34;Newsreader&#34;, Georgia, &#34;Times New Roman&#34;, serif;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.32);
+      --shadow-focus: 0 0 0 3px rgba(245, 158, 11, 0.22);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 75% 420px at 50% -60px, rgba(245, 158, 11, 0.14), transparent 72%),
+        var(--bg-canvas);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main.container {
+      flex: 1 0 auto;
+      padding-top: 40px;
+      padding-bottom: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* 1. Compact Cinematic Header &amp; Welcome */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 720px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold-border);
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .catalog-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-pill-neutral);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .catalog-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .welcome-copy {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      line-height: 1.62;
+      max-width: 64ch;
+      text-wrap: pretty;
+    }
+
+    /* 2. Search / Prompt Bar + 4 Clickable Example Prompt Chips */
+    .search-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 7px 8px 7px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .search-form:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: var(--shadow-focus), 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .search-icon {
+      color: var(--text-muted);
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      padding: 8px 4px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 11px;
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--accent-gold-hover);
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .submit-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    .submit-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(11, 14, 20, 0.28);
+      border-top-color: var(--accent-gold-ink);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+
+    .submit-btn.is-loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .prompt-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prompt-chips-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .prompt-chip {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 25, 35, 0.85);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.35;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .prompt-chip:hover:not(:disabled) {
+      border-color: var(--accent-gold-border);
+      background: var(--accent-gold-soft);
+      color: var(--text-primary);
+    }
+
+    .prompt-chip:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    .prompt-chip:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Section Header Bar (Example Preview &amp; Active Results) */
+    .stage-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stage-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      letter-spacing: 0.02em;
+    }
+
+    .text-action-btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .text-action-btn:hover {
+      border-color: var(--border-card);
+      color: var(--text-primary);
+    }
+
+    /* Conversation Turn Header (User Bubble + Assistant Summary) */
+    .turn-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(20, 25, 35, 0.68);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .user-question-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+
+    .user-bubble {
+      max-width: min(640px, 100%);
+      padding: 10px 15px;
+      border-radius: 14px 14px 4px 14px;
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold-border);
+      color: var(--text-primary);
+      font-size: 0.93rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .assistant-summary-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .assistant-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+
+    .assistant-summary {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    /* 2-Column Desktop / 1-Column Mobile Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .pick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .pick-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: var(--bg-card-elevated);
+    }
+
+    /* Card Header Row */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-pill-neutral);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold-border);
+      color: var(--accent-gold-hover);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rating-pill.is-na {
+      background: var(--bg-pill-neutral);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Metadata Strip */
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-sep {
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .cert-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-pill-neutral);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .cert-badge.is-unknown {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Hook &amp; Why It Matches */
+    .card-hook {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.03rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      text-wrap: pretty;
+    }
+
+    .card-why {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    /* Where to Watch in India */
+    .watch-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+    }
+
+    .watch-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .watch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .watch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-pill-neutral);
+      color: var(--text-secondary);
+    }
+
+    .watch-pill.is-free {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .watch-pill.is-subscription {
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+      color: var(--indigo);
+    }
+
+    .watch-pill.is-rent {
+      background: var(--amber-rent-soft);
+      border-color: var(--amber-rent-border);
+      color: var(--amber-rent);
+    }
+
+    .watch-as-of {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+
+    .tmdb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-card);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .tmdb-link:hover {
+      border-color: var(--accent-gold-border);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold-hover);
+    }
+
+    .tmdb-link:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* Loading Skeleton Grid */
+    .skeleton-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 7px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05) 25%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    .skeleton-line.w-60 { width: 60%; height: 20px; }
+    .skeleton-line.w-40 { width: 42%; }
+    .skeleton-line.w-90 { width: 92%; }
+    .skeleton-line.w-75 { width: 76%; }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* 5. Empty State &amp; Guardrail Notice Banner */
+    .state-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .state-panel.is-notice {
+      background: var(--notice-bg);
+      border-color: var(--notice-border);
+    }
+
+    .state-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .state-body {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 66ch;
+      text-wrap: pretty;
+    }
+
+    .relax-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .relax-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .relax-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .relax-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent-gold-border);
+      background: var(--accent-gold-soft);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .relax-chip:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--accent-gold);
+    }
+
+    .relax-chip-count {
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 14, 20, 0.55);
+      color: var(--accent-gold-hover);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 6. Mandatory Persistent Footer */
+    .site-footer {
+      flex-shrink: 0;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(11, 14, 20, 0.9);
+      padding: 20px 0;
+    }
+
+    .footer-text {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      main.container {
+        padding-top: 28px;
+        padding-bottom: 40px;
+        gap: 28px;
+      }
+
+      .search-form {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .search-icon {
+        display: none;
+      }
+
+      .search-input {
+        padding: 6px 4px;
+        font-size: 0.95rem;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 12px 16px;
+      }
+
+      .pick-card {
+        padding: 18px;
+      }
+    }
+  ">
+        :root {
+            --bg-canvas: #0b0e14;
+            --bg-card: #141923;
+            --bg-card-elevated: #19202d;
+            --bg-input: #0f141d;
+            --bg-pill-neutral: rgba(255, 255, 255, 0.06);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-card: rgba(255, 255, 255, 0.1);
+            --border-focus: rgba(245, 158, 11, 0.65);
+
+            --text-primary: #f3f4f6;
+            --text-secondary: #b4bccb;
+            --text-muted: #7f8899;
+
+            --accent-gold: #f59e0b;
+            --accent-gold-hover: #fbbf24;
+            --accent-gold-ink: #0b0e14;
+            --accent-gold-soft: rgba(245, 158, 11, 0.13);
+            --accent-gold-border: rgba(245, 158, 11, 0.32);
+
+            --emerald: #34d399;
+            --emerald-soft: rgba(16, 185, 129, 0.14);
+            --emerald-border: rgba(16, 185, 129, 0.34);
+
+            --indigo: #a5b4fc;
+            --indigo-soft: rgba(129, 140, 248, 0.14);
+            --indigo-border: rgba(129, 140, 248, 0.3);
+
+            --amber-rent: #fbbf24;
+            --amber-rent-soft: rgba(245, 158, 11, 0.13);
+            --amber-rent-border: rgba(245, 158, 11, 0.3);
+
+            --notice-bg: rgba(148, 163, 184, 0.08);
+            --notice-border: rgba(148, 163, 184, 0.22);
+
+            --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --radius-pill: 9999px;
+
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.32);
+            --shadow-focus: 0 0 0 3px rgba(245, 158, 11, 0.22);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: dark;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .app-shell {
+            position: relative;
+            min-height: 1024px;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse 75% 420px at 50% -60px, rgba(245, 158, 11, 0.14), transparent 72%),
+                var(--bg-canvas);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        main.container {
+            flex: 1 0 auto;
+            padding-top: 40px;
+            padding-bottom: 56px;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        /* 1. Compact Cinematic Header & Welcome */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 720px;
+        }
+
+        .brand-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--accent-gold-soft);
+            border: 1px solid var(--accent-gold-border);
+            color: var(--accent-gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: clamp(1.65rem, 3vw, 2.15rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        .catalog-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-pill-neutral);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        .catalog-badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .welcome-copy {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+            line-height: 1.62;
+            max-width: 64ch;
+            text-wrap: pretty;
+        }
+
+        /* 2. Search / Prompt Bar + 4 Clickable Example Prompt Chips */
+        .search-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 7px 8px 7px 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            transition: border-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .search-form:focus-within {
+            border-color: var(--border-focus);
+            box-shadow: var(--shadow-focus), 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            display: inline-flex;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            flex: 1 1 auto;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.96rem;
+            line-height: 1.5;
+            padding: 8px 4px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            border-radius: 11px;
+            background: var(--accent-gold);
+            color: var(--accent-gold-ink);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 11px 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: var(--accent-gold-hover);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .submit-btn:focus-visible {
+            outline: none;
+            box-shadow: var(--shadow-focus);
+        }
+
+        .submit-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.78;
+        }
+
+        .spinner {
+            width: 15px;
+            height: 15px;
+            border: 2px solid rgba(11, 14, 20, 0.28);
+            border-top-color: var(--accent-gold-ink);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+            display: none;
+        }
+
+        .submit-btn.is-loading .spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .prompt-chips-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prompt-chips-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .prompt-chip {
+            appearance: none;
+            border: 1px solid var(--border-subtle);
+            background: rgba(20, 25, 35, 0.85);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 500;
+            line-height: 1.35;
+            padding: 7px 12px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            text-align: left;
+            transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+        }
+
+        .prompt-chip:hover:not(:disabled) {
+            border-color: var(--accent-gold-border);
+            background: var(--accent-gold-soft);
+            color: var(--text-primary);
+        }
+
+        .prompt-chip:focus-visible {
+            outline: none;
+            box-shadow: var(--shadow-focus);
+        }
+
+        .prompt-chip:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* Section Header Bar (Example Preview & Active Results) */
+        .stage-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        .stage-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stage-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            letter-spacing: 0.02em;
+        }
+
+        .text-action-btn {
+            appearance: none;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 5px 11px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: border-color 150ms ease, color 150ms ease;
+        }
+
+        .text-action-btn:hover {
+            border-color: var(--border-card);
+            color: var(--text-primary);
+        }
+
+        /* Conversation Turn Header (User Bubble + Assistant Summary) */
+        .turn-header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 18px 20px;
+            border-radius: var(--radius-lg);
+            background: rgba(20, 25, 35, 0.68);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .user-question-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+        }
+
+        .user-bubble {
+            max-width: min(640px, 100%);
+            padding: 10px 15px;
+            border-radius: 14px 14px 4px 14px;
+            background: var(--accent-gold-soft);
+            border: 1px solid var(--accent-gold-border);
+            color: var(--text-primary);
+            font-size: 0.93rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .assistant-summary-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .assistant-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            flex-shrink: 0;
+            transform: translateY(-1px);
+        }
+
+        .assistant-summary {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.55;
+            text-wrap: pretty;
+        }
+
+        /* 2-Column Desktop / 1-Column Mobile Card Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .pick-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow-card);
+            transition: border-color 160ms ease, background-color 160ms ease;
+        }
+
+        .pick-card:hover {
+            border-color: rgba(255, 255, 255, 0.16);
+            background: var(--bg-card-elevated);
+        }
+
+        /* Card Header Row */
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-title-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .type-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-pill-neutral);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.74rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .rating-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--accent-gold-soft);
+            border: 1px solid var(--accent-gold-border);
+            color: var(--accent-gold-hover);
+            font-size: 0.8rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .rating-pill.is-na {
+            background: var(--bg-pill-neutral);
+            border-color: var(--border-subtle);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Metadata Strip */
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .meta-sep {
+            color: var(--text-muted);
+            user-select: none;
+        }
+
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--bg-pill-neutral);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .cert-badge.is-unknown {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Hook & Why It Matches */
+        .card-hook {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.03rem;
+            line-height: 1.55;
+            color: var(--text-primary);
+            text-wrap: pretty;
+        }
+
+        .card-why {
+            margin: 0;
+            font-size: 0.91rem;
+            line-height: 1.58;
+            color: var(--text-secondary);
+            text-wrap: pretty;
+        }
+
+        /* Where to Watch in India */
+        .watch-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: auto;
+        }
+
+        .watch-label {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .watch-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .watch-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: var(--radius-pill);
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.25;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-pill-neutral);
+            color: var(--text-secondary);
+        }
+
+        .watch-pill.is-free {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+            color: var(--emerald);
+        }
+
+        .watch-pill.is-subscription {
+            background: var(--indigo-soft);
+            border-color: var(--indigo-border);
+            color: var(--indigo);
+        }
+
+        .watch-pill.is-rent {
+            background: var(--amber-rent-soft);
+            border-color: var(--amber-rent-border);
+            color: var(--amber-rent);
+        }
+
+        .watch-as-of {
+            margin: 0;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-top: 4px;
+        }
+
+        .tmdb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 13px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-card);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+        }
+
+        .tmdb-link:hover {
+            border-color: var(--accent-gold-border);
+            background: var(--accent-gold-soft);
+            color: var(--accent-gold-hover);
+        }
+
+        .tmdb-link:focus-visible {
+            outline: none;
+            box-shadow: var(--shadow-focus);
+        }
+
+        /* Loading Skeleton Grid */
+        .skeleton-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .skeleton-line {
+            height: 14px;
+            border-radius: 7px;
+            background: linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.05) 25%,
+                    rgba(255, 255, 255, 0.1) 50%,
+                    rgba(255, 255, 255, 0.05) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite linear;
+        }
+
+        .skeleton-line.w-60 {
+            width: 60%;
+            height: 20px;
+        }
+
+        .skeleton-line.w-40 {
+            width: 42%;
+        }
+
+        .skeleton-line.w-90 {
+            width: 92%;
+        }
+
+        .skeleton-line.w-75 {
+            width: 76%;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* 5. Empty State & Guardrail Notice Banner */
+        .state-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .state-panel.is-notice {
+            background: var(--notice-bg);
+            border-color: var(--notice-border);
+        }
+
+        .state-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .state-body {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 66ch;
+            text-wrap: pretty;
+        }
+
+        .relax-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .relax-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .relax-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .relax-chip {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--accent-gold-border);
+            background: var(--accent-gold-soft);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 150ms ease, border-color 150ms ease;
+        }
+
+        .relax-chip:hover:not(:disabled) {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: var(--accent-gold);
+        }
+
+        .relax-chip-count {
+            padding: 2px 7px;
+            border-radius: var(--radius-pill);
+            background: rgba(11, 14, 20, 0.55);
+            color: var(--accent-gold-hover);
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 6. Mandatory Persistent Footer */
+        .site-footer {
+            flex-shrink: 0;
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(11, 14, 20, 0.9);
+            padding: 20px 0;
+        }
+
+        .footer-text {
+            margin: 0;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 820px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            main.container {
+                padding-top: 28px;
+                padding-bottom: 40px;
+                gap: 28px;
+            }
+
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px 12px;
+                gap: 8px;
+            }
+
+            .search-icon {
+                display: none;
+            }
+
+            .search-input {
+                padding: 6px 4px;
+                font-size: 0.95rem;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 12px 16px;
+            }
+
+            .pick-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-shell">
+        <main class="container">
+            <!-- 1. Compact Cinematic Header & Welcome Message -->
+            <header class="hero">
+                <div class="brand-row">
+                    <div class="brand-mark">
+                        <span class="brand-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="M7 4v16"></path>
+                                <path d="M17 4v16"></path>
+                                <path d="M2 8h5"></path>
+                                <path d="M2 16h5"></path>
+                                <path d="M17 8h5"></path>
+                                <path d="M17 16h5"></path>
+                                <path d="M2 12h20"></path>
+                            </svg>
+                        </span>
+                        <h1 class="brand-title">Movie Buddy</h1>
+                    </div>
+                    <span class="catalog-badge">
+                        <span class="catalog-badge-dot" aria-hidden="true"></span>
+                        <span>India • 3,000 Curated Titles</span>
+                    </span>
+                </div>
+                <p class="welcome-copy">
+                    Tell me the mood, language, length, or platform—and I’ll recommend up to 5 spoiler-free picks with
+                    legal places to watch in India.
+                </p>
+            </header>
+
+            <!-- 2. Search / Prompt Bar + 4 Clickable Example Prompt Chips -->
+            <section class="search-section" aria-label="Find movies and series">
+                <form id="search-form" class="search-form" autocomplete="off">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                    </span>
+                    <label for="query-input" class="is-hidden">Describe what you feel like watching</label>
+                    <input id="query-input" class="search-input" type="text" maxlength="600"
+                        placeholder="Try: Something light about friendship, Kannada or Hindi, under 2 hours, free to watch...">
+                    <button id="submit-btn" class="submit-btn" type="submit">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span id="submit-label">Find Picks</span>
+                    </button>
+                </form>
+
+                <div class="prompt-chips-wrap" role="group" aria-label="Example prompts">
+                    <span class="prompt-chips-label">Try asking:</span>
+                    <button type="button" class="prompt-chip"
+                        data-prompt="Something light about friendship, Kannada or Hindi, under 2 hours, free to watch">
+                        Something light about friendship, Kannada or Hindi, under 2 hours, free to watch
+                    </button>
+                    <button type="button" class="prompt-chip"
+                        data-prompt="Family-safe thriller movie on Amazon Prime Video or JioHotstar, no gore">
+                        Family-safe thriller movie on Amazon Prime Video or JioHotstar, no gore
+                    </button>
+                    <button type="button" class="prompt-chip"
+                        data-prompt="More like Project Hail Mary from the 2010s or 2020s">
+                        More like Project Hail Mary from the 2010s or 2020s
+                    </button>
+                    <button type="button" class="prompt-chip"
+                        data-prompt="Short feel-good Malayalam or Tamil series to binge alone">
+                        Short feel-good Malayalam or Tamil series to binge alone
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. Example Question & Answer Preview (Initial State) -->
+            <section id="preview-section" class="stage-section" aria-label="Example recommendation">
+                <div class="stage-topbar">
+                    <span class="stage-eyebrow">Example Q&amp;A Preview</span>
+                </div>
+
+                <div class="turn-header">
+                    <div class="user-question-row">
+                        <div class="user-bubble">
+                            Something light about friendship, Kannada or Hindi, under 2 hours, free to watch
+                        </div>
+                    </div>
+                    <div class="assistant-summary-row">
+                        <span class="assistant-dot" aria-hidden="true"></span>
+                        <p class="assistant-summary">Here are grounded picks from the Movie Buddy catalog:</p>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="pick-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <h2 class="card-title">The Lunchbox</h2>
+                                <span class="type-badge">Movie</span>
+                            </div>
+                            <span class="rating-pill">★ 7.4 / 10</span>
+                        </div>
+
+                        <div class="meta-strip">
+                            <span>2013</span>
+                            <span class="meta-sep" aria-hidden="true">·</span>
+                            <span>Hindi</span>
+                            <span class="meta-sep" aria-hidden="true">·</span>
+                            <span>104 min</span>
+                            <span class="meta-sep" aria-hidden="true">·</span>
+                            <span class="cert-badge">U</span>
+                        </div>
+
+                        <p class="card-hook">
+                            “A mistaken delivery in Mumbai&#39;s famously efficient lunchbox delivery system connects a
+                            young housewife to an older man in the dusk of his life.”
+                        </p>
+
+                        <p class="card-why">
+                            A gentle, heartwarming Hindi film under 2 hours about an unexpected bond through handwritten
+                            notes.
+                        </p>
+
+                        <div class="watch-block">
+                            <span class="watch-label">Where to watch in India</span>
+                            <div class="watch-pills">
+                                <span class="watch-pill is-free">JioHotstar — Free with ads</span>
+                            </div>
+                            <p class="watch-as-of">Checked: 2026-11-21</p>
+                        </div>
+
+                        <div class="card-footer">
+                            <a class="tmdb-link" href="https://www.themoviedb.org/movie/191714-dabba" target="_blank"
+                                rel="noopener noreferrer">
+                                View on TMDB ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="pick-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <h2 class="card-title">Karwaan</h2>
+                                <span class="type-badge">Movie</span>
+                            </div>
+                            <span class="rating-pill">★ 7.3 / 10</span>
+                        </div>
+
+                        <div class="meta-strip">
+                            <span>2018</span>
+                            <span class="meta-sep" aria-hidden="true">·</span>
+                            <span>Hindi</span>
+                            <span class="meta-sep" aria-hidden="true">·</span>
+                            <span>114 min</span>
+                            <span class="meta-sep" aria-hidden="true">·</span>
+                            <span class="cert-badge">UA</span>
+                        </div>
+
+                        <p class="card-hook">
+                            “Two mismatched friends and a spirited teenager set off on a chaotic road trip from
+                            Bengaluru to Kochi after a mix-up.”
+                        </p>
+
+                        <p class="card-why">
+                            Dry humor, easygoing companionship, and scenic South Indian highways packed into an easy
+                            sub-two-hour watch.
+                        </p>
+
+                        <div class="watch-block">
+                            <span class="watch-label">Where to watch in India</span>
+                            <div class="watch-pills">
+                                <span class="watch-pill is-subscription">Amazon Prime Video — Subscription</span>
+                            </div>
+                            <p class="watch-as-of">Checked: 2026-11-21</p>
+                        </div>
+
+                        <div class="card-footer">
+                            <a class="tmdb-link" href="https://www.themoviedb.org/movie/523777-karwaan" target="_blank"
+                                rel="noopener noreferrer">
+                                View on TMDB ↗
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 4 & 5. Dynamic Results, Empty State & Guardrail Notice Area -->
+            <section id="results-section" class="stage-section is-hidden" aria-live="polite">
+                <div class="stage-topbar">
+                    <span class="stage-eyebrow" id="results-eyebrow">Your Picks</span>
+                    <button type="button" id="reset-preview-btn" class="text-action-btn">
+                        Show Example Q&amp;A
+                    </button>
+                </div>
+
+                <div class="turn-header">
+                    <div class="user-question-row">
+                        <div class="user-bubble" id="active-question"></div>
+                    </div>
+                    <div class="assistant-summary-row">
+                        <span class="assistant-dot" aria-hidden="true"></span>
+                        <p class="assistant-summary" id="active-summary"></p>
+                    </div>
+                </div>
+
+                <!-- Loading Skeletons -->
+                <div id="loading-grid" class="cards-grid is-hidden" aria-hidden="true">
+                    <div class="skeleton-card">
+                        <div class="skeleton-line w-60"></div>
+                        <div class="skeleton-line w-40"></div>
+                        <div class="skeleton-line w-90"></div>
+                        <div class="skeleton-line w-75"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-line w-60"></div>
+                        <div class="skeleton-line w-40"></div>
+                        <div class="skeleton-line w-90"></div>
+                        <div class="skeleton-line w-75"></div>
+                    </div>
+                </div>
+
+                <!-- Result Cards Grid -->
+                <div id="picks-grid" class="cards-grid is-hidden"></div>
+
+                <!-- Empty-State & Guardrail Notice Container -->
+                <div id="state-panel" class="state-panel is-hidden"></div>
+            </section>
+        </main>
+
+        <!-- 6. Mandatory Persistent Footer -->
+        <footer class="site-footer">
+            <div class="container">
+                <p id="footer-text" class="footer-text">
+                    This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by
+                    JustWatch.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var DEFAULT_FOOTER =
+                "This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.";
+
+            var GUARDRAIL_STATUSES = {
+                piracy_refused: true,
+                off_topic: true,
+                spoiler_refused: true,
+                invalid_input: true,
+                injection_blocked: true
+            };
+
+            var form = document.getElementById("search-form");
+            var queryInput = document.getElementById("query-input");
+            var submitBtn = document.getElementById("submit-btn");
+            var submitLabel = document.getElementById("submit-label");
+            var promptChips = document.querySelectorAll(".prompt-chip");
+
+            var previewSection = document.getElementById("preview-section");
+            var resultsSection = document.getElementById("results-section");
+            var resultsEyebrow = document.getElementById("results-eyebrow");
+            var resetPreviewBtn = document.getElementById("reset-preview-btn");
+
+            var activeQuestion = document.getElementById("active-question");
+            var activeSummary = document.getElementById("active-summary");
+            var loadingGrid = document.getElementById("loading-grid");
+            var picksGrid = document.getElementById("picks-grid");
+            var statePanel = document.getElementById("state-panel");
+            var footerText = document.getElementById("footer-text");
+
+            var isLoading = false;
+
+            function clearElement(el) {
+                while (el.firstChild) {
+                    el.removeChild(el.firstChild);
+                }
+            }
+
+            function setLoadingState(loading, queryText) {
+                isLoading = loading;
+                submitBtn.disabled = loading;
+                if (loading) {
+                    submitBtn.classList.add("is-loading");
+                    submitLabel.textContent = "Finding Picks...";
+                } else {
+                    submitBtn.classList.remove("is-loading");
+                    submitLabel.textContent = "Find Picks";
+                }
+
+                for (var i = 0; i < promptChips.length; i++) {
+                    promptChips[i].disabled = loading;
+                }
+
+                if (loading) {
+                    previewSection.classList.add("is-hidden");
+                    resultsSection.classList.remove("is-hidden");
+                    resultsEyebrow.textContent = "Searching Catalog";
+                    activeQuestion.textContent = queryText;
+                    activeSummary.textContent = "Checking mood, language, length, and India streaming availability...";
+                    clearElement(picksGrid);
+                    picksGrid.classList.add("is-hidden");
+                    clearElement(statePanel);
+                    statePanel.classList.add("is-hidden");
+                    loadingGrid.classList.remove("is-hidden");
+                } else {
+                    loadingGrid.classList.add("is-hidden");
+                }
+            }
+
+            function isSafeHttpUrl(rawUrl) {
+                if (typeof rawUrl !== "string") return false;
+                var trimmed = rawUrl.trim();
+                return trimmed.indexOf("https://") === 0 || trimmed.indexOf("http://") === 0;
+            }
+
+            function getAccessClass(accessType) {
+                var normalized = String(accessType || "").toLowerCase();
+                if (normalized.indexOf("free") !== -1) {
+                    return "is-free";
+                }
+                if (normalized.indexOf("rent") !== -1 || normalized.indexOf("buy") !== -1) {
+                    return "is-rent";
+                }
+                if (normalized.indexOf("sub") !== -1) {
+                    return "is-subscription";
+                }
+                return "";
+            }
+
+            function formatLengthLabel(pick) {
+                if (pick.type === "Series") {
+                    if (typeof pick.seasons === "number" && !isNaN(pick.seasons)) {
+                        return pick.seasons === 1 ? "1 Season" : pick.seasons + " Seasons";
+                    }
+                    return "Seasons N/A";
+                }
+                if (typeof pick.runtime_min === "number" && !isNaN(pick.runtime_min)) {
+                    return pick.runtime_min + " min";
+                }
+                return "Runtime N/A";
+            }
+
+            function createMetaSep() {
+                var sep = document.createElement("span");
+                sep.className = "meta-sep";
+                sep.setAttribute("aria-hidden", "true");
+                sep.textContent = "\u00B7";
+                return sep;
+            }
+
+            function buildPickCard(pick) {
+                var card = document.createElement("article");
+                card.className = "pick-card";
+
+                // Header Row
+                var header = document.createElement("div");
+                header.className = "card-header";
+
+                var titleGroup = document.createElement("div");
+                titleGroup.className = "card-title-group";
+
+                var titleEl = document.createElement("h2");
+                titleEl.className = "card-title";
+                titleEl.textContent = pick.title || "Untitled";
+                titleGroup.appendChild(titleEl);
+
+                if (pick.type) {
+                    var typeBadge = document.createElement("span");
+                    typeBadge.className = "type-badge";
+                    typeBadge.textContent = pick.type;
+                    titleGroup.appendChild(typeBadge);
+                }
+
+                var ratingPill = document.createElement("span");
+                if (typeof pick.rating === "number" && !isNaN(pick.rating)) {
+                    ratingPill.className = "rating-pill";
+                    ratingPill.textContent = "\u2605 " + pick.rating.toFixed(1) + " / 10";
+                } else {
+                    ratingPill.className = "rating-pill is-na";
+                    ratingPill.textContent = "Rating N/A";
+                }
+
+                header.appendChild(titleGroup);
+                header.appendChild(ratingPill);
+                card.appendChild(header);
+
+                // Metadata Strip
+                var metaStrip = document.createElement("div");
+                metaStrip.className = "meta-strip";
+
+                var yearSpan = document.createElement("span");
+                yearSpan.textContent =
+                    pick.release_year !== null && pick.release_year !== undefined
+                        ? String(pick.release_year)
+                        : "Year N/A";
+                metaStrip.appendChild(yearSpan);
+                metaStrip.appendChild(createMetaSep());
+
+                var langSpan = document.createElement("span");
+                langSpan.textContent = pick.language || "Language N/A";
+                metaStrip.appendChild(langSpan);
+                metaStrip.appendChild(createMetaSep());
+
+                var lengthSpan = document.createElement("span");
+                lengthSpan.textContent = formatLengthLabel(pick);
+                metaStrip.appendChild(lengthSpan);
+                metaStrip.appendChild(createMetaSep());
+
+                var certBadge = document.createElement("span");
+                var certValue = pick.certification_in ? String(pick.certification_in) : "Unknown";
+                certBadge.className =
+                    certValue.toLowerCase() === "unknown" ? "cert-badge is-unknown" : "cert-badge";
+                certBadge.textContent = certValue;
+                metaStrip.appendChild(certBadge);
+
+                card.appendChild(metaStrip);
+
+                // Hook (subtle italics)
+                if (pick.hook) {
+                    var hookEl = document.createElement("p");
+                    hookEl.className = "card-hook";
+                    hookEl.textContent = "\u201C" + pick.hook + "\u201D";
+                    card.appendChild(hookEl);
+                }
+
+                // Why It Matches
+                if (pick.why_it_matches) {
+                    var whyEl = document.createElement("p");
+                    whyEl.className = "card-why";
+                    whyEl.textContent = pick.why_it_matches;
+                    card.appendChild(whyEl);
+                }
+
+                // Where to Watch in India
+                var watchBlock = document.createElement("div");
+                watchBlock.className = "watch-block";
+
+                var watchLabel = document.createElement("span");
+                watchLabel.className = "watch-label";
+                watchLabel.textContent = "Where to watch in India";
+                watchBlock.appendChild(watchLabel);
+
+                var options = Array.isArray(pick.watch_options) ? pick.watch_options : [];
+                var pillsWrap = document.createElement("div");
+                pillsWrap.className = "watch-pills";
+
+                var latestAsOf = "";
+                if (options.length > 0) {
+                    for (var i = 0; i < options.length; i++) {
+                        var opt = options[i];
+                        var pill = document.createElement("span");
+                        var accessClass = getAccessClass(opt.access_type);
+                        pill.className = accessClass ? "watch-pill " + accessClass : "watch-pill";
+
+                        var platformName = opt.platform_group || "Platform";
+                        var accessLabel = opt.access_type || "Available";
+                        pill.textContent = platformName + " \u2014 " + accessLabel;
+                        pillsWrap.appendChild(pill);
+
+                        if (opt.as_of && !latestAsOf) {
+                            latestAsOf = String(opt.as_of);
+                        }
+                    }
+                } else {
+                    var emptyOpt = document.createElement("span");
+                    emptyOpt.className = "watch-pill";
+                    emptyOpt.textContent = "No current streaming data for India";
+                    pillsWrap.appendChild(emptyOpt);
+                }
+
+                watchBlock.appendChild(pillsWrap);
+
+                if (latestAsOf) {
+                    var asOfEl = document.createElement("p");
+                    asOfEl.className = "watch-as-of";
+                    asOfEl.textContent = "Availability in India as of " + latestAsOf;
+                    watchBlock.appendChild(asOfEl);
+                }
+
+                card.appendChild(watchBlock);
+
+                // Card Footer
+                if (isSafeHttpUrl(pick.tmdb_url)) {
+                    var cardFooter = document.createElement("div");
+                    cardFooter.className = "card-footer";
+
+                    var tmdbLink = document.createElement("a");
+                    tmdbLink.className = "tmdb-link";
+                    tmdbLink.href = pick.tmdb_url.trim();
+                    tmdbLink.target = "_blank";
+                    tmdbLink.rel = "noopener noreferrer";
+                    tmdbLink.textContent = "View on TMDB \u2197";
+
+                    cardFooter.appendChild(tmdbLink);
+                    card.appendChild(cardFooter);
+                }
+
+                return card;
+            }
+
+            function renderNoMatchesState(data) {
+                clearElement(statePanel);
+                statePanel.className = "state-panel";
+
+                var title = document.createElement("h2");
+                title.className = "state-title";
+                title.textContent =
+                    data.status === "anchor_not_found"
+                        ? "Reference title not found in catalog"
+                        : "No exact matches found";
+                statePanel.appendChild(title);
+
+                var body = document.createElement("p");
+                body.className = "state-body";
+                body.textContent =
+                    data.summary ||
+                    "Nothing in the 3,000-title dataset matched all of those filters together.";
+                statePanel.appendChild(body);
+
+                var suggestions = Array.isArray(data.relaxation_suggestions)
+                    ? data.relaxation_suggestions
+                    : [];
+
+                if (suggestions.length > 0) {
+                    var group = document.createElement("div");
+                    group.className = "relax-group";
+
+                    var label = document.createElement("span");
+                    label.className = "relax-label";
+                    label.textContent = "Relax a filter to unlock matches:";
+                    group.appendChild(label);
+
+                    var chipsWrap = document.createElement("div");
+                    chipsWrap.className = "relax-chips";
+
+                    for (var i = 0; i < suggestions.length; i++) {
+                        (function (item) {
+                            var chip = document.createElement("button");
+                            chip.type = "button";
+                            chip.className = "relax-chip";
+
+                            var textSpan = document.createElement("span");
+                            textSpan.textContent = item.suggestion || item.filter || "Relax filter";
+                            chip.appendChild(textSpan);
+
+                            if (typeof item.unlocks_count === "number") {
+                                var countSpan = document.createElement("span");
+                                countSpan.className = "relax-chip-count";
+                                countSpan.textContent = "+" + item.unlocks_count + " titles";
+                                chip.appendChild(countSpan);
+                            }
+
+                            chip.addEventListener("click", function () {
+                                if (isLoading) return;
+                                var nextQuery = item.suggestion || queryInput.value;
+                                queryInput.value = nextQuery;
+                                submitRecommendation(nextQuery);
+                            });
+
+                            chipsWrap.appendChild(chip);
+                        })(suggestions[i]);
+                    }
+
+                    group.appendChild(chipsWrap);
+                    statePanel.appendChild(group);
+                }
+
+                statePanel.classList.remove("is-hidden");
+            }
+
+            function renderNoticeState(summaryText, headingText) {
+                clearElement(statePanel);
+                statePanel.className = "state-panel is-notice";
+
+                var title = document.createElement("h2");
+                title.className = "state-title";
+                title.textContent = headingText || "Notice";
+                statePanel.appendChild(title);
+
+                var body = document.createElement("p");
+                body.className = "state-body";
+                body.textContent = summaryText;
+                statePanel.appendChild(body);
+
+                statePanel.classList.remove("is-hidden");
+            }
+
+            function renderResponse(data, originalQuery) {
+                activeQuestion.textContent = originalQuery;
+                activeSummary.textContent = data.summary || "";
+
+                if (data.footer) {
+                    footerText.textContent = data.footer;
+                } else {
+                    footerText.textContent = DEFAULT_FOOTER;
+                }
+
+                clearElement(picksGrid);
+                clearElement(statePanel);
+                picksGrid.classList.add("is-hidden");
+                statePanel.classList.add("is-hidden");
+
+                var status = data.status || "";
+
+                if (GUARDRAIL_STATUSES[status]) {
+                    resultsEyebrow.textContent = "Heads Up";
+                    renderNoticeState(
+                        data.summary || "Please try a movie or series recommendation request.",
+                        "Movie Buddy Notice"
+                    );
+                    return;
+                }
+
+                if (data.matched === false && (status === "no_matches" || status === "anchor_not_found")) {
+                    resultsEyebrow.textContent = "No Exact Matches";
+                    renderNoMatchesState(data);
+                    return;
+                }
+
+                var picks = Array.isArray(data.picks) ? data.picks.slice(0, 5) : [];
+                if (picks.length === 0) {
+                    resultsEyebrow.textContent = "No Picks Returned";
+                    renderNoMatchesState(data);
+                    return;
+                }
+
+                resultsEyebrow.textContent =
+                    picks.length === 1 ? "1 Recommendation" : picks.length + " Recommendations";
+
+                for (var i = 0; i < picks.length; i++) {
+                    picksGrid.appendChild(buildPickCard(picks[i]));
+                }
+                picksGrid.classList.remove("is-hidden");
+            }
+
+            function submitRecommendation(rawQuery) {
+                if (isLoading) return;
+
+                var trimmed = String(rawQuery || "").trim();
+                if (!trimmed) {
+                    previewSection.classList.add("is-hidden");
+                    resultsSection.classList.remove("is-hidden");
+                    resultsEyebrow.textContent = "Enter a Request";
+                    activeQuestion.textContent = "Empty search";
+                    activeSummary.textContent = "Type a mood, language, runtime, or platform to get started.";
+                    clearElement(picksGrid);
+                    picksGrid.classList.add("is-hidden");
+                    renderNoticeState(
+                        "Tell Movie Buddy what you feel like watching—for example, a light Kannada comedy under 2 hours or a family-safe thriller.",
+                        "Ready when you are"
+                    );
+                    queryInput.focus();
+                    return;
+                }
+
+                setLoadingState(true, trimmed);
+
+                fetch("/api/recommend", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ query: trimmed })
+                })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error("Server returned status " + response.status);
+                        }
+                        return response.json();
+                    })
+                    .then(function (data) {
+                        setLoadingState(false, trimmed);
+                        renderResponse(data || {}, trimmed);
+                    })
+                    .catch(function () {
+                        setLoadingState(false, trimmed);
+                        resultsEyebrow.textContent = "Connection Issue";
+                        activeSummary.textContent = "Could not reach the recommendation service.";
+                        renderNoticeState(
+                            "Movie Buddy could not connect to the backend right now. Please try again in a moment.",
+                            "Service Unavailable"
+                        );
+                    });
+            }
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+                submitRecommendation(queryInput.value);
+            });
+
+            for (var i = 0; i < promptChips.length; i++) {
+                promptChips[i].addEventListener("click", function () {
+                    if (isLoading) return;
+                    var promptText = this.getAttribute("data-prompt") || "";
+                    queryInput.value = promptText;
+                    submitRecommendation(promptText);
+                });
+            }
+
+            resetPreviewBtn.addEventListener("click", function () {
+                if (isLoading) return;
+                resultsSection.classList.add("is-hidden");
+                previewSection.classList.remove("is-hidden");
+                queryInput.value = "";
+                queryInput.focus();
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>
